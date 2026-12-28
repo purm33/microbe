@@ -1,0 +1,10 @@
+import qrcode from 'qrcode-generator'; import {INFO,GRP,QZ,ZONES} from './data.js';
+export function teacher(){const u=location.origin+location.pathname.replace(/index\.html$/,''),web=location.protocol.startsWith('http');document.title='선생님, 미생물 세계 탐험';let svg='';if(web){const q=qrcode(0,'M');q.addData(u);q.make();svg=q.createSvgTag({cellSize:8,margin:16,scalable:true})}
+ const Zs={f:0,p:1,b:2};
+ document.body.innerHTML=`<div id="t"><h1>미생물 세계 탐험, 선생님 화면</h1><div class="join"${web?'':' style="grid-template-columns:1fr"'}>${svg}<div>${web?`<p class="url">${u}</p><p>학생은 이 주소나 QR 코드로 바로 들어와요. 각자 탐험하는 활동이라 방 번호가 없고, 이름이나 번호도 받지 않아요.</p>`:'<p>인터넷 주소에 올리면 여기에 학생 주소와 QR 코드가 나와요.</p>'}<button class="go" id="st">학생 화면 열기</button></div></div>
+ <h2>40분 수업 흐름</h2><ol><li>도입 5분: 빵, 연못, 손에 무엇이 살고 있을지 이야기해요.</li><li>탐험 20분: 세 곳을 돌며 미생물 11가지를 관찰하고, 종류마다 실험 단추를 눌러 봐요.</li><li>정리 10분: 탐험 수첩을 보며 균류, 원생생물, 세균의 특징을 견주고 확인 문제를 풀어요.</li><li>마무리 5분: 이로운 점과 해로운 점을 하나씩 말해요.</li></ol>
+ <h2>생각을 나눌 질문</h2><ul><li>대장균이 128마리가 되는 데 얼마나 걸렸나요? 음식을 따뜻한 곳에 오래 두면 어떻게 될까요?</li><li>해캄은 초록색인데 왜 식물이 아닐까요?</li><li>곰팡이와 세균이 모두 사라지면 숲의 낙엽은 어떻게 될까요?</li></ul>
+ <h2>나오는 미생물</h2><div class="tb"><table><tr><th>장소</th><th>이름</th><th>무리</th><th>실제 크기</th><th>실험</th></tr>${Object.values(INFO).map(i=>`<tr><td>${ZONES[Zs[i.g]].n}</td><td>${i.n}</td><td>${GRP[i.g].n}</td><td>${i.size}</td><td>${i.act}</td></tr>`).join('')}</table></div>
+ <h2>확인 문제 답</h2><p>무리 나누기 6문제는 위 표에서 무작위로 나와요. 나머지 5문제 답이에요.</p><ol>${QZ.map(q=>`<li>${q.q} <b>${q.o[q.a]}</b></li>`).join('')}</ol>
+ <h2>알아 둘 점</h2><ul><li>같은 장소 안에서는 실제 크기 비율에 가깝게 만들었어요. 빵과 연못에서는 키 0.1 mm, 세균 세계에서는 키 0.001 mm로 줄어들어요.</li><li>색은 알아보기 쉽게 칠했어요. 세균은 실제로 대부분 색이 거의 없어요.</li><li>세균 네 가지는 원래 서로 다른 곳에 살지만 비교하려고 한곳에 모았어요.</li><li>포자가 자라거나 우유가 엉기는 데는 실제로 몇 시간에서 며칠이 걸려요. 화면에서는 빠르게 보여 줘요.</li><li>메타 퀘스트 브라우저로 열면 첫 화면에 VR 단추가 나와요.</li></ul><h2>출처</h2><p>3D 표시: three.js (MIT License, threejs.org). QR 코드: qrcode-generator (MIT License, Kazuhiko Arase). 미생물 모형과 소리는 코드로 직접 만들었어요.</p></div>`;
+ document.getElementById('st').onclick=()=>window.open(location.pathname+location.search,'_blank')}
